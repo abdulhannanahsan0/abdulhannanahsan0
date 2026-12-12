@@ -10,29 +10,30 @@
 
 ---
 
-I build hardware that has to work the first time, and I verify it in simulation before the soldering iron comes out. Right now that means **flight software and avionics for a 3U CubeSat**, and **digital logic designs** that do a lot with very few chips.
+I build hardware that has to work the first time, and I verify it in simulation before the soldering iron comes out. Most recently that meant **avionics and ground software for a 3U CubeSat teaching kit**, and I also make **digital logic designs** that do a lot with very few chips.
 
 ```text
-now      → Research Assistant, Resolve @ UET Lahore — CubeSat avionics & flight software
+recent   → Research Assistant, Resolve @ UET Lahore (Jun–Sep 2026): CubeSat avionics & ground software
 studying → B.E. Electrical Engineering, NUST (2025–2029)
 interests→ embedded & networked systems · analog IC / VLSI · space communications
 ```
 
 ### 🛰️ CubeSat avionics (Resolve, UET Lahore)
 
-*The code belongs to the lab and isn't public. Here is what I built:*
+The code is public: **[cubesat-avionics](https://github.com/abdulhannanahsan0/cubesat-avionics)**, Team NUST's tree for the WSW 2026 RESOLVE Hackathon (3rd place). The kit is an engineering model and FlatSat; it has not flown. My parts:
 
-- **On-board computer:** ESP32 on ESP-IDF + FreeRTOS, with tasks for sensor sampling, packetization, microSD logging and radio, connected by queues so telemetry timing holds under load.
-- **Protocol stack:** CCSDS Space Packets with an ECSS **PUS** service layer: APIDs for power, attitude, GPS and housekeeping, CRC-16-CCITT, and 32 telecommands with staged acknowledgements.
-- **RF link:** Heltec V3 (SX1262) LoRa, moved to 923 MHz to fit Pakistan's licence-exempt band, with a two-sided handshake that changes the spreading factor in flight without dropping the link.
-- **Ground segment:** a Python mission-control server with a Leaflet ground track, a Three.js attitude view, and a **YAMCS** bridge using an XTCE mission database.
-- **Hardware:** a five-sheet hierarchical KiCad schematic (OBC, EPS, sensors, TT&C, payload), plus a FlatSat for end-to-end uplink and downlink testing. Raspberry Pi 5 payload.
-- **Bring-up bugs fixed:** BNO055 I²C clock stretching (raised the timeout from 25 µs to 13 ms), a tick-rounding bug that halved BMP180 pressure, and little-endian structs on a big-endian link.
+- **On-board computer:** ESP32 on ESP-IDF + FreeRTOS, with tasks for sensor sampling, packetization, microSD logging and radio, connected by queues.
+- **Protocol stack:** CCSDS Space Packets with an ECSS **PUS** service layer: APIDs for power, attitude, GPS and housekeeping, CRC-16-CCITT, and telecommands with staged acknowledgements.
+- **RF link:** Heltec V3 (SX1262) LoRa, moved to 923 MHz to fit Pakistan's licence-exempt band, with a two-sided handshake so the spreading factor can be changed from the ground. The team later replaced LoRa with ESP-NOW.
+- **Ground segment:** a Python mission-control server with a Leaflet ground track, a Three.js attitude view and Yamcs-style limit alarms.
+- **Hardware:** a five-sheet hierarchical KiCad schematic (OBC, EPS, sensors, TT&C, payload), with 0 ERC errors, and the FlatSat wiring. The Raspberry Pi 5 payload was team-mates' work.
+- **Bring-up bugs fixed:** BNO055 I²C clock stretching (raised the timeout from the 100 µs default on our 100 kHz bus to ~13 ms), a tick-rounding bug that halved BMP180 pressure, and little-endian structs on a big-endian link.
 
 ### 🔧 Featured projects
 
 | Project | What it is | Stack |
 |---|---|---|
+| **[cubesat-avionics](https://github.com/abdulhannanahsan0/cubesat-avionics)** | Avionics and ground software for a 3U CubeSat teaching kit: ESP32 on-board computer, CCSDS/PUS-lite, Pi 5 payload, web mission control | C · ESP-IDF · FreeRTOS · Python · KiCad |
 | **[ttl-attendance-system](https://github.com/abdulhannanahsan0/ttl-attendance-system)** | PIN-protected attendance machine from 25 74LS chips. A ROM-based state machine, gate-level simulation of the real netlist (42/42), and an interactive 3D build guide | 74LS logic · Python · C++ · Three.js |
 | **[rom-7segment-display](https://github.com/abdulhannanahsan0/rom-7segment-display)** | 4-digit multiplexed display where an EEPROM lookup table replaces the BCD decoder | Digital design · Proteus · Three.js |
 | **[ipad-bluetooth-hid](https://github.com/abdulhannanahsan0/ipad-bluetooth-hid)** | Turns a Linux laptop into a Bluetooth keyboard + touchpad for an iPad, using a raw HID descriptor and HCI-level latency tuning | Python · BlueZ · L2CAP · evdev |
@@ -51,7 +52,7 @@ interests→ embedded & networked systems · analog IC / VLSI · space communica
 
 **Space & RF:** &nbsp;
 <img src="https://img.shields.io/badge/CCSDS%20%2F%20PUS-0B3D91?style=flat">
-<img src="https://img.shields.io/badge/YAMCS%20%2F%20XTCE-0B3D91?style=flat">
+<img src="https://img.shields.io/badge/ESP--NOW-0B3D91?style=flat">
 <img src="https://img.shields.io/badge/LoRa%20(SX1262%2FSX1276)-0B3D91?style=flat">
 <img src="https://img.shields.io/badge/SDR%20(Pluto%2C%20bladeRF)-0B3D91?style=flat">
 

@@ -20,7 +20,7 @@ interests→ embedded & networked systems · analog IC / VLSI · space communica
 
 ### 🛰️ CubeSat avionics (Resolve, UET Lahore)
 
-Our intern team built it from scratch. The code is public: **[cubesat-flatsat](https://github.com/abdulhannanahsan0/cubesat-flatsat)** is the internship build, and **[cubesat-avionics](https://github.com/abdulhannanahsan0/cubesat-avionics)** is the version Team NUST took to the WSW 2026 RESOLVE Hackathon (3rd place). It is an engineering model and FlatSat; it has not flown. My parts:
+Our intern team built it from scratch. The code is public: **[cubesat-flatsat](https://github.com/abdulhannanahsan0/cubesat-flatsat)**. It is an engineering model and FlatSat; it has not flown. My parts:
 
 - **On-board computer:** ESP32 on ESP-IDF + FreeRTOS, with tasks for sensor sampling, packetization, microSD logging and radio, connected by queues.
 - **Protocol stack:** CCSDS Space Packets with an ECSS **PUS** service layer: APIDs for power, attitude, GPS and housekeeping, CRC-16-CCITT, and telecommands with staged acknowledgements.
@@ -34,7 +34,6 @@ Our intern team built it from scratch. The code is public: **[cubesat-flatsat](h
 | Project | What it is | Stack |
 |---|---|---|
 | **[cubesat-flatsat](https://github.com/abdulhannanahsan0/cubesat-flatsat)** | 3U CubeSat built from scratch during my RESOLVE internship: ESP32 on-board computer, CCSDS/PUS, LoRa radios, Pi 5 payload, web ground station | C · ESP-IDF · FreeRTOS · Python · KiCad |
-| **[cubesat-avionics](https://github.com/abdulhannanahsan0/cubesat-avionics)** | The same CubeSat as taken to the WSW 2026 RESOLVE Hackathon (3rd place): ESP-NOW radios, housekeeping scheduler, ADCS and imaging tasks | C · Python · WebGL |
 | **[ttl-attendance-system](https://github.com/abdulhannanahsan0/ttl-attendance-system)** | PIN-protected attendance machine from 25 74LS chips. A ROM-based state machine, gate-level simulation of the real netlist (42/42), and an interactive 3D build guide | 74LS logic · Python · C++ · Three.js |
 | **[rom-7segment-display](https://github.com/abdulhannanahsan0/rom-7segment-display)** | 4-digit multiplexed display where an EEPROM lookup table replaces the BCD decoder | Digital design · Proteus · Three.js |
 | **[ipad-bluetooth-hid](https://github.com/abdulhannanahsan0/ipad-bluetooth-hid)** | Turns a Linux laptop into a Bluetooth keyboard + touchpad for an iPad, using a raw HID descriptor and HCI-level latency tuning | Python · BlueZ · L2CAP · evdev |

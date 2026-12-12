@@ -10,7 +10,7 @@
 
 ---
 
-I build hardware that has to work the first time, and I verify it in simulation before the soldering iron comes out. Most recently that meant **avionics and ground software for a 3U CubeSat teaching kit**, and I also make **digital logic designs** that do a lot with very few chips.
+I build hardware that has to work the first time, and I verify it in simulation before the soldering iron comes out. Most recently that meant **avionics and ground software for a 3U CubeSat we built from scratch**, and I also make **digital logic designs** that do a lot with very few chips.
 
 ```text
 recent   → Research Assistant, Resolve @ UET Lahore (Jun–Sep 2026): CubeSat avionics & ground software
@@ -20,7 +20,7 @@ interests→ embedded & networked systems · analog IC / VLSI · space communica
 
 ### 🛰️ CubeSat avionics (Resolve, UET Lahore)
 
-The code is public: **[cubesat-avionics](https://github.com/abdulhannanahsan0/cubesat-avionics)**, Team NUST's tree for the WSW 2026 RESOLVE Hackathon (3rd place). The kit is an engineering model and FlatSat; it has not flown. My parts:
+Our intern team built it from scratch. The code is public: **[cubesat-flatsat](https://github.com/abdulhannanahsan0/cubesat-flatsat)** is the internship build, and **[cubesat-avionics](https://github.com/abdulhannanahsan0/cubesat-avionics)** is the version Team NUST took to the WSW 2026 RESOLVE Hackathon (3rd place). It is an engineering model and FlatSat; it has not flown. My parts:
 
 - **On-board computer:** ESP32 on ESP-IDF + FreeRTOS, with tasks for sensor sampling, packetization, microSD logging and radio, connected by queues.
 - **Protocol stack:** CCSDS Space Packets with an ECSS **PUS** service layer: APIDs for power, attitude, GPS and housekeeping, CRC-16-CCITT, and telecommands with staged acknowledgements.
@@ -33,7 +33,8 @@ The code is public: **[cubesat-avionics](https://github.com/abdulhannanahsan0/cu
 
 | Project | What it is | Stack |
 |---|---|---|
-| **[cubesat-avionics](https://github.com/abdulhannanahsan0/cubesat-avionics)** | Avionics and ground software for a 3U CubeSat teaching kit: ESP32 on-board computer, CCSDS/PUS-lite, Pi 5 payload, web mission control | C · ESP-IDF · FreeRTOS · Python · KiCad |
+| **[cubesat-flatsat](https://github.com/abdulhannanahsan0/cubesat-flatsat)** | 3U CubeSat built from scratch during my RESOLVE internship: ESP32 on-board computer, CCSDS/PUS, LoRa radios, Pi 5 payload, web ground station | C · ESP-IDF · FreeRTOS · Python · KiCad |
+| **[cubesat-avionics](https://github.com/abdulhannanahsan0/cubesat-avionics)** | The same CubeSat as taken to the WSW 2026 RESOLVE Hackathon (3rd place): ESP-NOW radios, housekeeping scheduler, ADCS and imaging tasks | C · Python · WebGL |
 | **[ttl-attendance-system](https://github.com/abdulhannanahsan0/ttl-attendance-system)** | PIN-protected attendance machine from 25 74LS chips. A ROM-based state machine, gate-level simulation of the real netlist (42/42), and an interactive 3D build guide | 74LS logic · Python · C++ · Three.js |
 | **[rom-7segment-display](https://github.com/abdulhannanahsan0/rom-7segment-display)** | 4-digit multiplexed display where an EEPROM lookup table replaces the BCD decoder | Digital design · Proteus · Three.js |
 | **[ipad-bluetooth-hid](https://github.com/abdulhannanahsan0/ipad-bluetooth-hid)** | Turns a Linux laptop into a Bluetooth keyboard + touchpad for an iPad, using a raw HID descriptor and HCI-level latency tuning | Python · BlueZ · L2CAP · evdev |
@@ -71,6 +72,6 @@ The code is public: **[cubesat-avionics](https://github.com/abdulhannanahsan0/cu
 <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white">
 
 ### 📌 Also
-- Taught CubeSat sessions at **Space Camp 2026** and demonstrated the kit at **C-MARS, ITU Lahore**
+- Taught CubeSat sessions at **Space Camp 2026** and demonstrated the CubeSat at **C-MARS, ITU Lahore**
 - Research intern at **LUMS** (Summer Research Initiative, 2023): IR intruder detector, from sensor calibration to PCB
 - Run a home server on Arch/NixOS with Docker, QEMU/KVM and NAS storage
